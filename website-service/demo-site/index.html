@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivera Auto Detailing</title>
+<meta name="claude:search" content="A one-page demo website for a made-up mobile car detailing business, used as a portfolio sample for selling quick small-business websites. It has a bold red hero with a drawn glossy car, service packages with prices, sample reviews, hours, service area and a booking request form. Visitors browse packages and fill in a booking request. Similar to a local business landing page or small-business site template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local pro, friendly, no fluff
+   IDEA: the gloss of a freshly detailed car under shop lights
+   PICTURE: big glossy black car on a cherry-red band, foam bubbles and sparkle glints
+   COLOUR+TYPE: cherry red field, white ground, black ink, aqua water accent; Archivo 900 + Archivo
+   LAYOUT: nav, red hero, trust strip, packages, how it works, reviews, area+hours, booking, footer, sticky call bar on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#121417,#f3f4f6);--mute:light-dark(#555b63,#a6adb7);
+--red:light-dark(#c8102e,#a20d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f4f5f7,#1b1e23);
+--line:light-dark(#e3e5e9,#2b2f36);--aqua:#13b3c9;--card:light-dark(#fff,#181b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.demo{background:#121417;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#7fe3f0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--red);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.links{display:flex;gap:18px;margin-left:auto;font-weight:600;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}.btn.white{background:#fff;color:#121417}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.hero{background:radial-gradient(120% 90% at 75% 40%,#e0213f 0,var(--red) 45%,var(--red2) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.hero p{font-size:18px;max-width:34em;opacity:.95;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.car{width:100%;height:auto;display:block}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.trust div{background:var(--bg);padding:20px max(2vw,16px)}
+.trust b{display:block;font-size:20px;font-weight:800}.trust span{color:var(--mute);font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mute);margin:0;max-width:30em}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.p.top{border:2px solid var(--red);position:relative}
+.p.top::before{content:"Most booked";position:absolute;top:-12px;left:20px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.price{font-size:40px;font-weight:900;white-space:nowrap}.price small{font-size:15px;font-weight:600;color:var(--mute)}
+.p ul{margin:4px 0 8px;padding:0;list-style:none;color:var(--mute);font-size:15px;flex:1}
+.p li{padding:5px 0 5px 24px;position:relative}
+.p li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:2.5px solid var(--aqua);border-bottom:2.5px solid var(--aqua);transform:rotate(-45deg)}
+.p .time{font-size:14px;color:var(--mute)}
+.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step svg{width:56px;height:56px;margin-bottom:12px}
+.step p{color:var(--mute);margin:8px 0 0}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stars{color:#f5a400;letter-spacing:2px;font-size:18px}
+.r p{margin:10px 0 12px}.r b{font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:12px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+tr.today td{color:var(--red);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select{font:16px Archivo,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.done{border:2px solid var(--aqua);border-radius:16px;padding:18px;display:none}
+.done.on{display:block}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+footer{background:#121417;color:#c9ced6;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.callbar{display:none}
+.bub{animation:rise 6s ease-in-out infinite}
+@keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}html{scroll-behavior:auto}}
+@media(max-width:960px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}
+ .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.callbar .btn{flex:1}body{padding-bottom:72px}}
+@media(max-width:600px){.pk,.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">Sample site for a made-up business.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>R</i><span id="navName">Rivera Auto Detailing</span></a>
+  <div class="links"><a href="#packages">Packages</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#area">Area &amp; hours</a></div>
+  <a class="btn red" href="#book">Book now</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1 id="headline">Showroom shine, right in your driveway.</h1>
+    <p id="sub">Mobile detailing for cars, trucks and SUVs. We bring the water, power and products. You get your weekend back.</p>
+    <div class="cta"><a class="btn white" href="#book">Book a detail</a><a class="btn ghost" id="heroCall" href="tel:5550142290">Call (555) 014-2290</a></div>
+  </div>
+  <svg class="car" viewBox="0 0 640 340" role="img" aria-label="A glossy black car with foam bubbles and sparkles">
+    <defs>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f58"/><stop offset=".35" stop-color="#1c1f24"/><stop offset="1" stop-color="#050607"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfeaf2"/><stop offset=".45" stop-color="#3a5560"/><stop offset="1" stop-color="#121a1f"/></linearGradient>
+      <radialGradient id="rim"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#9aa3ad"/><stop offset="1" stop-color="#4b5159"/></radialGradient>
+      <radialGradient id="foam"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".7" stop-color="#e6fbff" stop-opacity=".6"/><stop offset="1" stop-color="#bff3fa" stop-opacity=".25"/></radialGradient>
+      <path id="spark" d="M0-14 C2-3 3-2 14 0 C3 2 2 3 0 14 C-2 3-3 2-14 0 C-3-2-2-3 0-14Z" fill="#fff"/>
+      <circle id="b" r="10" fill="url(#foam)" stroke="#fff" stroke-opacity=".7"/>
+    </defs>
+    <ellipse cx="320" cy="282" rx="270" ry="18" fill="#000" opacity=".28"/>
+    <path d="M62 222 Q60 186 100 176 L200 162 Q240 112 318 106 L400 106 Q452 108 492 158 L562 170 Q596 178 598 212 L598 238 Q598 250 584 250 L80 250 Q62 250 62 236Z" fill="url(#body)"/>
+    <path d="M216 162 Q250 124 316 118 L348 118 L348 162Z" fill="url(#glass)"/>
+    <path d="M362 118 L398 118 Q444 120 476 162 L362 162Z" fill="url(#glass)"/>
+    <path d="M90 190 Q330 160 590 190" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <path d="M230 158 Q280 116 330 112" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M70 214 L94 214" stroke="#ffd2d8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M580 200 L594 206" stroke="#ffcf5a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M355 170 L355 240" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+    <g><circle cx="170" cy="250" r="42" fill="#0b0c0e"/><circle cx="170" cy="250" r="25" fill="url(#rim)"/><circle cx="170" cy="250" r="6" fill="#2a2e34"/></g>
+    <g><circle cx="490" cy="250" r="42" fill="#0b0c0e"/><circle cx="490" cy="250" r="25" fill="url(#rim)"/><circle cx="490" cy="250" r="6" fill="#2a2e34"/></g>
+    <g class="bub">
+      <use href="#b" x="96" y="292" transform="scale(1)"/><use href="#b" x="124" y="300"/><use href="#b" x="250" y="296"/><use href="#b" x="272" y="304"/>
+      <use href="#b" x="398" y="300"/><use href="#b" x="560" y="294"/><use href="#b" x="586" y="302"/><use href="#b" x="40" y="88"/><use href="#b" x="600" y="70"/>
+    </g>
+    <use href="#spark" x="300" y="112"/><use href="#spark" x="540" y="176" transform="translate(540 176) scale(.7) translate(-540 -176)"/>
+    <use href="#spark" x="120" y="60" opacity=".85"/><use href="#spark" x="470" y="50" opacity=".7"/>
+  </svg>
+</div></header>
+
+<section class="trust" id="trust"></section>
+
+<section class="band" id="packages"><div class="wrap">
+  <div class="head"><h2>Pick your package</h2><p>Flat prices for cars. Add $20 for SUVs and trucks. No surprise fees.</p></div>
+  <div class="pk" id="pk"></div>
+</div></section>
+
+<section class="band soft" id="how"><div class="wrap">
+  <div class="head"><h2>Booked in a minute, done in a few hours</h2></div>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 56 56"><rect x="6" y="10" width="44" height="40" rx="8" fill="var(--red)"/><rect x="6" y="10" width="44" height="12" rx="6" fill="#121417"/><circle cx="28" cy="36" r="6" fill="#fff"/></svg><h3>Pick a time</h3><p>Send a request below or call. We confirm by text within the hour.</p></div>
+    <div class="step"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="var(--aqua)"/><path d="M28 14 C34 24 38 28 38 34 a10 10 0 0 1-20 0 c0-6 4-10 10-20z" fill="#fff"/></svg><h3>We come to you</h3><p>Home or work. We bring water, power and everything else.</p></div>
+    <div class="step"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#121417"/><use href="#spark" x="28" y="28"/></svg><h3>Drive away shining</h3><p>Pay when it's done, by card, Cash App or Zelle.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap">
+  <div class="head"><h2>What customers say</h2><p id="rating">4.9 on Google</p></div>
+  <div class="rv" id="rv"></div>
+  <p class="note">Sample reviews for this demo. A real site shows the owner's actual Google reviews here.</p>
+</div></section>
+
+<section class="band soft" id="area"><div class="wrap two">
+  <div><h2>Where we go</h2><p style="color:var(--mute)">We come to homes, apartments and offices across the area. Outside the list? Ask, and we'll quote a small travel fee.</p><div class="chips" id="chips"></div></div>
+  <div><h2 style="margin-bottom:12px">Hours</h2><table id="hours"></table></div>
+</div></section>
+
+<section class="band" id="book"><div class="wrap two">
+  <div><h2>Request a detail</h2><p style="color:var(--mute);margin:16px 0">Tell us what you drive and when works. We'll text back to confirm a time.</p>
+    <p style="font-weight:700;font-size:20px">Rather talk? <a id="bookCall" href="tel:5550142290">(555) 014-2290</a></p></div>
+  <div>
+    <form id="f" novalidate>
+      <div class="row"><label>Your name<input id="fn" autocomplete="name"></label><label>Phone<input id="fp" type="tel" autocomplete="tel"></label></div>
+      <div class="row"><label>Vehicle<select id="fv"><option>Car</option><option>SUV</option><option>Truck</option><option>Van</option></select></label>
+      <label>Package<select id="fk"></select></label></div>
+      <label>Preferred day<input id="fd" type="date"></label>
+      <p class="err" id="fe" aria-live="polite"></p>
+      <button class="btn red" type="submit">Send request</button>
+    </form>
+    <div class="done" id="done" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b id="fName">Rivera Auto Detailing</b><br><span id="fLine">Mobile detailing · Riverside area</span></div>
+  <div id="fContact"></div>
+</div></footer>
+
+<div class="callbar"><a class="btn red" id="barCall" href="tel:5550142290">Call now</a><a class="btn" style="background:var(--soft);color:var(--ink)" href="#book">Book</a></div>
+
+<script>
+{
+/* ===== Edit this block for each new client ===== */
+const SITE = {
+  name: "Rivera Auto Detailing",
+  phone: "(555) 014-2290",
+  city: "Riverside",
+  headline: "Showroom shine, right in your driveway.",
+  sub: "Mobile detailing for cars, trucks and SUVs. We bring the water, power and products. You get your weekend back.",
+  rating: "4.9 on Google",
+  trust: [["Mobile","We come to you"],["Free quotes","Text us a photo"],["Same week","Open spots most days"],["Pay after","Card, Cash App, Zelle"]],
+  packages: [
+    {name:"Express Shine",price:79,time:"About 1 hour",items:["Foam hand wash","Wheels and tires","Spray wax","Windows inside and out"]},
+    {name:"Interior Reset",price:149,time:"About 2.5 hours",items:["Full vacuum and wipe-down","Seats shampooed","Floor mats cleaned","Odor treatment"]},
+    {name:"Full Detail",price:229,time:"About 4 hours",top:true,items:["Everything in Express and Interior","Clay bar","Hand wax","Engine bay rinse"]},
+    {name:"Ceramic Coat",price:499,from:true,time:"Full day",items:["Paint correction","Ceramic coating","Up to 2 years of protection","Free follow-up wash"]}
+  ],
+  reviews: [
+    {who:"Sample customer, Honda Civic",text:"Booked on Tuesday, car was spotless by Thursday lunch. They did it in my office parking lot."},
+    {who:"Sample customer, Ford F-150",text:"Three kids and a dog. The interior looks new. Worth every dollar."},
+    {who:"Sample customer, Tesla Model 3",text:"Ceramic coat still beads water months later. On time, friendly, careful."}
+  ],
+  areas: ["Riverside","Northgate","Lakeview","Oak Park","Downtown","Westfield"],
+  hours: [["Monday","8am to 6pm"],["Tuesday","8am to 6pm"],["Wednesday","8am to 6pm"],["Thursday","8am to 6pm"],["Friday","8am to 6pm"],["Saturday","9am to 4pm"],["Sunday","Closed"]],
+  demoNote: "Sample site for a made-up business, built in a day. Want one like it for your business?"
+};
+/* ================================================ */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const tel = "tel:" + SITE.phone.replace(/\D/g, "");
+
+document.title = SITE.name;
+$("demo").textContent = SITE.demoNote;
+["navName","fName"].forEach(i => $(i).textContent = SITE.name);
+$("headline").textContent = SITE.headline;
+$("sub").textContent = SITE.sub;
+$("rating").textContent = SITE.rating;
+$("heroCall").textContent = "Call " + SITE.phone;
+$("bookCall").textContent = SITE.phone;
+["heroCall","bookCall","barCall"].forEach(i => $(i).href = tel);
+$("fLine").textContent = "Mobile detailing · " + SITE.city + " area";
+$("fContact").innerHTML = "Call or text <b>" + esc(SITE.phone) + "</b>";
+
+$("trust").innerHTML = SITE.trust.map(t => `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("");
+$("pk").innerHTML = SITE.packages.map(p => `<div class="p${p.top ? " top" : ""}"><h3>${esc(p.name)}</h3>
+  <div class="price">${p.from ? "<small>from </small>" : ""}$${esc(p.price)}</div><div class="time">${esc(p.time)}</div>
+  <ul>${p.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn ${p.top ? "red" : ""}" style="${p.top ? "" : "background:var(--soft);color:var(--ink)"}" href="#book" data-pk="${esc(p.name)}">Book ${esc(p.name)}</a></div>`).join("");
+$("rv").innerHTML = SITE.reviews.map(r => `<div class="r"><div class="stars" aria-label="5 stars">★★★★★</div><p>${esc(r.text)}</p><b>${esc(r.who)}</b></div>`).join("");
+$("chips").innerHTML = SITE.areas.map(a => `<span>${esc(a)}</span>`).join("");
+const today = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()];
+$("hours").innerHTML = SITE.hours.map(h => `<tr class="${h[0] === today ? "today" : ""}"><td>${esc(h[0])}${h[0] === today ? " (today)" : ""}</td><td>${esc(h[1])}</td></tr>`).join("");
+$("fk").innerHTML = SITE.packages.map(p => `<option>${esc(p.name)}</option>`).join("");
+
+document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => { $("fk").value = b.dataset.pk; }));
+
+const d = new Date(); d.setDate(d.getDate() + 1);
+$("fd").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("fn").value.trim(), phone = $("fp").value.trim();
+  if (!name || phone.replace(/\D/g, "").length < 10) { $("fe").textContent = "Add your name and a 10-digit phone number so we can text you."; return; }
+  $("fe").textContent = "";
+  const pk = SITE.packages.find(p => p.name === $("fk").value);
+  const extra = $("fv").value === "Car" ? 0 : 20;
+  $("done").innerHTML = `<h3>Request ready, ${esc(name)}</h3><p style="margin:8px 0 0">${esc(pk.name)} for your ${esc($("fv").value.toLowerCase())} on ${esc($("fd").value || "a day that works")}.
+    Estimated ${pk.from ? "from " : ""}$${pk.price + extra}.</p><p class="note">Demo only: nothing was sent. On a live site this request goes straight to the owner's phone or email.</p>`;
+  $("done").classList.add("on"); $("f").style.display = "none";
+});
+}
+</script>
+</body>
+</html>
